@@ -3,7 +3,7 @@ pipeline {
 
     environment {
         IMAGE_NAME = "dineshd19/paytm-app"
-        IMAGE_TAG  = "latest"
+        IMAGE_TAG = "latest"
     }
 
     stages {
@@ -51,15 +51,14 @@ pipeline {
                 sh 'docker push $IMAGE_NAME:$IMAGE_TAG'
             }
         }
-        
+
         stage('Deploy to EKS') {
             steps {
-        dir('payment-service') {
-            sh 'kubectl apply -f deployment.yaml'
-            sh 'kubectl apply -f service.yaml'
+                dir('payment-service') {
+                    sh 'kubectl apply -f deployment.yaml'
+                    sh 'kubectl apply -f service.yaml'
+                }
+            }
         }
-    }
-}
-        
     }
 }

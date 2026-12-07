@@ -10,7 +10,9 @@ pipeline {
 
         stage('Build') {
             steps {
-                sh 'mvn clean package'
+                dir('payment-service'){
+                   sh 'mvn clean package'
+            }
             }
         }
     }

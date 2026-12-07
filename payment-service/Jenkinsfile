@@ -51,5 +51,15 @@ pipeline {
                 sh 'docker push $IMAGE_NAME:$IMAGE_TAG'
             }
         }
+        
+        stage('Deploy to EKS') {
+            steps {
+        dir('payment-service') {
+            sh 'kubectl apply -f deployment.yaml'
+            sh 'kubectl apply -f service.yaml'
+        }
+    }
+}
+        
     }
 }

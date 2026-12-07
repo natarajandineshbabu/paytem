@@ -31,4 +31,17 @@ spec:
               cpu: "250m"
               memory: "512Mi"
             limits:
-              memory: "1Gi"
+              memory: "1Gi"readinessProbe:
+  httpGet:a
+    path: /actuator/health
+    port: 8080
+  initialDelaySeconds: 20
+  periodSeconds: 10
+
+livenessProbe:
+  httpGet:
+    path: /actuator/health
+    port: 8080
+  initialDelaySeconds: 30
+  periodSeconds: 15
+              
